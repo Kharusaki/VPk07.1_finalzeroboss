@@ -1,0 +1,48 @@
+﻿services:
+  api:
+    build: .
+    command: ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000"]
+    env_file:
+      - .env
+    environment:
+      API_BASE_URL: http://api:8000
+      PIPELINE_DB_PATH: storage/pipeline.db
+      DOCUMENTS_DIR: storage/documents
+      MAPPINGS_DIR: storage/mappings
+      RESULTS_DIR: storage/results
+      PROPOSALS_DIR: storage/proposals
+      INPUT_DIR: project
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./storage:/app/storage
+      - ./project:/app/project
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=3)"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 40s
+    restart: unless-stopped
+
+  ui:
+    build: .
+    command: ["streamlit", "run", "app/ui.py", "--server.address", "0.0.0.0", "--server.port", "8501", "--server.headless", "true"]
+    env_file:
+      - .env
+    environment:
+      API_BASE_URL: http://api:8000
+      PIPELINE_DB_PATH: storage/pipeline.db
+      DOCUMENTS_DIR: storage/documents
+      MAPPINGS_DIR: storage/mappings
+      RESULTS_DIR: storage/results
+      PROPOSALS_DIR: storage/proposals
+      INPUT_DIR: project
+    ports:
+      - "8501:8501"
+    volumes:
+      - ./storage:/app/storage
+      - ./project:/app/project
+    depends_on:
+      - api
+    restart: unless-stopped

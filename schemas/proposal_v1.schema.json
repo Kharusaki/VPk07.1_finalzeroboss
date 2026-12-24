@@ -1,0 +1,167 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.com/schemas/proposal-v1.json",
+  "title": "Коммерческое предложение (v1)",
+  "description": "Упрощённая канва КП для первой автоматизации: 5 блоков, ~15 полей.",
+  "type": "object",
+  "required": [
+    "client",
+    "request",
+    "offer",
+    "value",
+    "next"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "client": {
+      "type": "object",
+      "description": "Блок 1. Клиент",
+      "required": [],
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 0,
+          "description": "🔴 Одно имя: компания или контактное лицо."
+        },
+        "contact": {
+          "type": "string",
+          "minLength": 0
+        },
+        "contact_name": {
+          "type": "string",
+          "minLength": 0
+        },
+        "email": {
+          "type": "string",
+          "minLength": 0
+        },
+        "phone": {
+          "type": "string",
+          "minLength": 0
+        }
+      }
+    },
+    "request": {
+      "type": "object",
+      "description": "Блок 2. Контекст запроса",
+      "required": [
+        "summary"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "summary": {
+          "type": "string",
+          "minLength": 0,
+          "description": "🔴 Запрос клиента своими словами, 2–4 предложения."
+        },
+        "pains": {
+          "type": "array",
+          "description": "🟡 Боли и проблемы, 1–3 пункта.",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 0,
+          "maxItems": 3
+        },
+        "budget": {
+          "type": "string",
+          "description": "⚪ Ориентировочный бюджет, если назван.",
+          "minLength": 0
+        }
+      }
+    },
+    "offer": {
+      "type": "object",
+      "description": "Блок 3. Предложение (ядро)",
+      "required": [
+        "price",
+        "description",
+        "delivery_term"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "title": {
+          "type": "string",
+          "minLength": 0,
+          "description": "🔴 Название предложения."
+        },
+        "description": {
+          "type": "string",
+          "minLength": 0,
+          "description": "🔴 Что предлагаем, 3–5 предложений."
+        },
+        "scope": {
+          "type": "array",
+          "description": "🔴 Состав работ/услуг списком.",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 0
+        },
+        "timeline": {
+          "type": "string",
+          "description": "⚪ Желаемый срок клиента, одной строкой (не обещание поставки).",
+          "minLength": 0
+        },
+        "delivery_term": {
+          "type": "string",
+          "description": "🟡 Подтверждённый НАМИ срок поставки/выполнения, одной строкой.",
+          "minLength": 0
+        },
+        "price": {
+          "type": "string",
+          "minLength": 0,
+          "description": "🔴 Цена/вилка/условия оплаты одной строкой."
+        }
+      }
+    },
+    "value": {
+      "type": "object",
+      "description": "Блок 4. Ценность",
+      "required": [],
+      "additionalProperties": false,
+      "properties": {
+        "summary": {
+          "type": "string",
+          "minLength": 0,
+          "description": "🔴 Главная ценность в 1–2 предложениях."
+        },
+        "benefits": {
+          "type": "array",
+          "description": "🟡 Ключевые выгоды, 2–4 пункта.",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 0,
+          "maxItems": 4
+        }
+      }
+    },
+    "next": {
+      "type": "object",
+      "description": "Блок 5. Следующие шаги",
+      "required": [],
+      "additionalProperties": false,
+      "properties": {
+        "action": {
+          "type": "string",
+          "minLength": 0,
+          "description": "🔴 Что сделать клиенту (созвон, подписать, оплатить)."
+        },
+        "contact": {
+          "type": "string",
+          "minLength": 0,
+          "description": "🔴 К кому обращаться (имя + контакт)."
+        }
+      }
+    },
+    "notes": {
+      "type": "string",
+      "description": "⚪ Всё прочее: гарантия, SLA, оговорки, допущения — свободным текстом."
+    }
+  }
+}

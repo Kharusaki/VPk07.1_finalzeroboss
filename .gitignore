@@ -1,0 +1,27 @@
+﻿# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+
+# Venv
+venv/
+.venv/
+
+# Local secrets/config
+.env
+
+# Local runtime data (originals/mappings/db/results)
+storage/
+
+# Generated test inputs (optional local)
+test_inputs/
+
+# OS/editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

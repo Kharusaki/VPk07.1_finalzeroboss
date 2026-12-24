@@ -1,0 +1,41 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ChunkFactExtraction",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["facts", "summary", "escalate"],
+  "properties": {
+    "facts": {
+      "type": "array",
+      "description": "Только факты, явно присутствующие в этом фрагменте",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["key", "value", "quote"],
+        "properties": {
+          "key": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Канонический ключ: client.person, client.organization, client.email, client.phone, request.subject, request.quantity, request.budget, request.timeline, request.delivery_deadline, next.action, request.goal, request.period, request.target, request.constraint, request.metric.<название_метрики> (одна метрика на факт), request.item.<название_позиции> (одна позиция/товарная группа на факт)"
+          },
+          "value": {"type": "string", "minLength": 1},
+          "quote": {"type": "string", "minLength": 1, "description": "Дословная выдержка из этого фрагмента (обезличенная)"},
+          "role": {"type": "string", "enum": ["client", "manager", "system"]},
+          "kind": {"type": "string", "enum": ["fact", "decision", "override", "question", "uncertain"]},
+          "confidence": {"type": "string", "enum": ["high", "medium", "low"]}
+        }
+      }
+    },
+    "uncertainties": {
+      "type": "array",
+      "items": {"type": "string"},
+      "description": "Сомнительные/неполные места, которые нужно уточнить у клиента или менеджера"
+    },
+    "summary": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Краткая суть фрагмента по фактам, без выдумывания"
+    },
+    "escalate": {"type": "boolean"}
+  }
+}

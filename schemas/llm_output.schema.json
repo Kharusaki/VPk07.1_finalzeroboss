@@ -1,0 +1,51 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "DocumentAnalysisResult",
+  "description": "Допускается полный результат обработки (обратная совместимость) или результат извлечения из одного фрагмента.",
+  "anyOf": [
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["intent", "summary", "priority", "next_action", "fields", "confidence", "escalate"],
+      "properties": {
+        "intent": {"type": "string", "minLength": 1, "description": "Категория/намерение документа"},
+        "summary": {"type": "string", "minLength": 1, "description": "Краткое резюме документа"},
+        "priority": {"type": "string", "enum": ["low", "medium", "high"]},
+        "next_action": {"type": "string", "minLength": 1, "description": "Следующее действие"},
+        "fields": {
+          "type": "object",
+          "additionalProperties": {"type": "string"},
+          "description": "Извлечённые поля: ключ — строка, значение — строка"
+        },
+        "confidence": {"type": "string", "enum": ["high", "medium", "low"]},
+        "escalate": {"type": "boolean"}
+      }
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["facts", "summary", "escalate"],
+      "properties": {
+        "facts": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["key", "value", "quote"],
+            "properties": {
+              "key": {"type": "string", "minLength": 1},
+              "value": {"type": "string", "minLength": 1},
+              "quote": {"type": "string", "minLength": 1},
+              "role": {"type": "string", "enum": ["client", "manager", "system"]},
+              "kind": {"type": "string", "enum": ["fact", "decision", "override", "question", "uncertain"]},
+              "confidence": {"type": "string", "enum": ["high", "medium", "low"]}
+            }
+          }
+        },
+        "uncertainties": {"type": "array", "items": {"type": "string"}},
+        "summary": {"type": "string", "minLength": 1},
+        "escalate": {"type": "boolean"}
+      }
+    }
+  ]
+}

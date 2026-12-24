@@ -1,0 +1,85 @@
+{
+  "version": "proposal-v2",
+  "required_for_send": [
+    "client.contact_name",
+    "request.summary",
+    "request.budget",
+    "offer.description",
+    "offer.price",
+    "offer.delivery_term"
+  ],
+  "fields": [
+    {
+      "key": "client.name",
+      "label": "Компания",
+      "required": false,
+      "type": "string"
+    },
+    {
+      "key": "client.contact_name",
+      "label": "ФИО контактного лица",
+      "required": true,
+      "type": "string"
+    },
+    {
+      "key": "client.email",
+      "label": "Email для связи (нужен email или телефон)",
+      "required": false,
+      "type": "string"
+    },
+    {
+      "key": "client.phone",
+      "label": "Номер телефона для связи (нужен email или телефон)",
+      "required": false,
+      "type": "string"
+    },
+    {
+      "key": "request.summary",
+      "label": "Запрос клиента (что и сколько поставить/сделать)",
+      "required": true,
+      "type": "text"
+    },
+    {
+      "key": "request.budget",
+      "label": "Желаемый бюджет",
+      "required": true,
+      "type": "string"
+    },
+    {
+      "key": "offer.timeline",
+      "label": "Желаемый срок клиента (если назван)",
+      "required": false,
+      "type": "string"
+    },
+    {
+      "key": "offer.delivery_term",
+      "label": "Наш срок поставки/выполнения (подтверждённый)",
+      "required": true,
+      "type": "string"
+    },
+    {
+      "key": "offer.scope",
+      "label": "Состав предложения (позиции/услуги, количество)",
+      "required": false,
+      "type": "array"
+    },
+    {
+      "key": "offer.description",
+      "label": "Что можем предложить (проверьте и поправьте под реальные возможности)",
+      "required": true,
+      "type": "text"
+    },
+    {
+      "key": "offer.price",
+      "label": "Наша стоимость",
+      "required": true,
+      "type": "string"
+    },
+    {
+      "key": "notes",
+      "label": "Примечания для менеджера (внутренние)",
+      "required": false,
+      "type": "text"
+    }
+  ]
+}
